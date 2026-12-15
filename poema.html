@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Si volviera a encontrarte</title>
+  <meta name="theme-color" content="#180c15">
+  <title>Donde florece tu nombre</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,49 +19,60 @@
     }
 
     :root {
-      --wine: #681e32;
-      --rose: #bd6576;
-      --gold: #d8b77c;
-      --cream: #f5e9df;
+      --wine: #6d263e;
+      --rose: #d58b9a;
+      --gold: #d9bd8b;
+      --cream: #f6e9e3;
     }
 
     body {
       min-height: 100vh;
-      overflow: hidden;
+      overflow-x: hidden;
       color: var(--cream);
       font-family: 'Montserrat', sans-serif;
       background:
-        radial-gradient(ellipse at 50% 45%, #421a2b 0%, #210e19 48%, #100911 100%);
+        radial-gradient(ellipse at 50% 40%, #492033 0%, #26111f 48%, #100912 100%);
     }
 
     .ambient {
       position: fixed;
       inset: 0;
-      pointer-events: none;
       overflow: hidden;
+      pointer-events: none;
     }
 
-    .ambient::before,
-    .ambient::after {
-      content: "";
+    .glow {
       position: absolute;
-      width: 380px;
-      height: 380px;
+      width: 350px;
+      height: 350px;
       border-radius: 50%;
-      filter: blur(100px);
-      opacity: .15;
+      filter: blur(110px);
+      opacity: .13;
+      background: #c15b79;
     }
 
-    .ambient::before {
-      background: #a13d58;
+    .glow.one {
       top: -180px;
-      left: -130px;
+      left: -120px;
     }
 
-    .ambient::after {
-      background: #a77a45;
-      bottom: -220px;
-      right: -100px;
+    .glow.two {
+      right: -150px;
+      bottom: -180px;
+      background: #c19a62;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .4;
+      background-image:
+        radial-gradient(1px 1px at 15% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 12%, #fff, transparent);
     }
 
     .container {
@@ -68,14 +80,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 30px 20px;
+      padding: 55px 22px;
       position: relative;
       z-index: 2;
     }
 
     .content {
       width: 100%;
-      max-width: 650px;
+      max-width: 720px;
       text-align: center;
       animation: appear 1.5s ease both;
     }
@@ -85,57 +97,101 @@
       text-transform: uppercase;
       letter-spacing: 5px;
       font-size: 10px;
-      margin-bottom: 22px;
-      font-weight: 400;
+      margin-bottom: 12px;
     }
 
     .rose {
-      width: 190px;
-      height: 230px;
-      margin: 0 auto 12px;
-      filter: drop-shadow(0 10px 30px rgba(189, 101, 118, .18));
-      animation: bloom 2.5s ease both;
+      width: 165px;
+      height: 205px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 10px 30px rgba(189, 101, 118, .22));
+      animation: bloom 2.4s ease both;
     }
 
-    .title {
+    h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(38px, 7vw, 60px);
-      line-height: 1.05;
       font-weight: 400;
-      margin: 8px 0 20px;
+      font-size: clamp(42px, 8vw, 68px);
+      line-height: .98;
+      margin: 12px 0 22px;
     }
 
-    .title span {
-      color: #d58b9a;
+    h1 span {
+      display: block;
+      color: var(--rose);
       font-style: italic;
     }
 
-    .phrase {
-      max-width: 480px;
-      margin: 0 auto;
-      color: #d9c5c7;
+    .intro {
+      max-width: 490px;
+      margin: auto;
+      color: #e3cdd0;
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 3.8vw, 25px);
-      line-height: 1.55;
+      font-size: clamp(21px, 4vw, 26px);
+      line-height: 1.5;
       font-style: italic;
     }
 
     .divider {
-      width: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 28px auto;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      width: 42px;
       height: 1px;
-      background: var(--gold);
-      margin: 30px auto;
-      opacity: .7;
+      background: rgba(217, 189, 139, .55);
+    }
+
+    .poem {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 4vw, 25px);
+      line-height: 1.55;
+      color: #f1dedc;
+    }
+
+    .poem p {
+      margin-bottom: 17px;
+    }
+
+    .poem em {
+      color: #dfa0ad;
+      font-style: italic;
+    }
+
+    .poem .final-line {
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 22px;
+    }
+
+    .signature {
+      color: #d7aab2;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-style: italic;
+      margin-top: 25px;
     }
 
     .reveal-button {
-      border: 1px solid rgba(216, 183, 124, .65);
+      margin-top: 32px;
+      border: 1px solid rgba(217, 189, 139, .65);
       background: transparent;
       color: var(--cream);
       padding: 14px 27px;
       border-radius: 30px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
@@ -145,19 +201,11 @@
     .reveal-button:hover {
       background: var(--gold);
       color: #25111a;
-      box-shadow: 0 0 30px rgba(216, 183, 124, .2);
       transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(216, 183, 124, .2);
     }
 
-    .signature {
-      color: #a88c91;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-style: italic;
-      margin-top: 42px;
-    }
-
-    /* Mensaje */
+    /* Carta final */
 
     .letter {
       position: fixed;
@@ -166,12 +214,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 25px;
-      background: rgba(13, 6, 12, .94);
+      padding: 22px;
+      background: rgba(13, 6, 12, .95);
       backdrop-filter: blur(12px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity .8s ease, visibility .8s ease;
+      transition: .8s ease;
     }
 
     .letter.show {
@@ -180,13 +228,15 @@
     }
 
     .letter-card {
-      max-width: 520px;
       width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
       text-align: center;
       padding: 42px 30px;
-      border: 1px solid rgba(216, 183, 124, .25);
-      background: linear-gradient(145deg, rgba(91, 32, 52, .35), rgba(28, 12, 22, .7));
-      box-shadow: 0 20px 80px rgba(0, 0, 0, .25);
+      border: 1px solid rgba(217, 189, 139, .3);
+      background: linear-gradient(145deg, rgba(91, 32, 52, .4), rgba(28, 12, 22, .85));
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .3);
       transform: translateY(20px);
       transition: transform .8s ease;
     }
@@ -197,31 +247,32 @@
 
     .letter h2 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 37px;
       font-weight: 400;
-      color: #e1b1b8;
-      margin-bottom: 25px;
+      font-size: 40px;
+      color: #e1a7b2;
+      margin-bottom: 22px;
     }
 
     .letter p {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 23px;
       line-height: 1.65;
       color: #eadcda;
     }
 
     .letter .sign {
-      margin-top: 30px;
+      font-family: 'Cormorant Garamond', serif;
       color: var(--gold);
+      font-size: 25px;
       font-style: italic;
-      font-size: 24px;
+      margin-top: 28px;
     }
 
     .close {
-      margin-top: 30px;
+      margin-top: 25px;
       background: none;
       border: none;
-      color: #b99ca1;
+      color: #c5a5ac;
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
       letter-spacing: 2px;
@@ -234,7 +285,7 @@
       color: white;
     }
 
-    /* Pétalos */
+    /* Pétalos flotando */
 
     .petal {
       position: fixed;
@@ -242,10 +293,10 @@
       width: 10px;
       height: 15px;
       border-radius: 80% 10% 80% 10%;
-      background: linear-gradient(135deg, #d58b9a, #762b42);
-      opacity: .65;
+      background: linear-gradient(135deg, #e5a1ad, #762b42);
+      opacity: .7;
       pointer-events: none;
-      z-index: 1;
+      z-index: 4;
       animation: fall linear forwards;
     }
 
@@ -268,30 +319,36 @@
 
     @media (max-width: 480px) {
       .rose {
-        width: 155px;
-        height: 195px;
+        width: 135px;
+        height: 170px;
       }
 
       .letter-card {
         padding: 35px 22px;
       }
+    }
 
-      .letter p {
-        font-size: 20px;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <div class="ambient"></div>
+  <div class="ambient">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+  </div>
+  <div class="stars"></div>
 
   <main class="container">
     <section class="content">
 
-      <div class="eyebrow">Para alguien extraordinaria</div>
+      <div class="eyebrow">Un pequeño poema para ti</div>
 
-      <!-- Rosa ilustrada -->
       <svg class="rose" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="petals" x1="0" y1="0" x2="1" y2="1">
@@ -305,23 +362,19 @@
           </linearGradient>
         </defs>
 
-        <!-- Tallo -->
         <path d="M100 103 C102 145 96 180 103 222"
           fill="none" stroke="url(#stem)" stroke-width="4"
           stroke-linecap="round"/>
 
-        <!-- Hojas -->
         <path d="M99 166 C66 139 42 155 78 177 C88 180 95 174 99 166Z"
           fill="#627b59"/>
         <path d="M100 188 C125 159 151 169 117 194 C108 198 103 194 100 188Z"
           fill="#526e4e"/>
 
-        <!-- Rosa exterior -->
         <path d="M100 105 C45 110 30 64 59 38 C76 22 93 35 100 45
           C112 22 148 25 157 53 C174 86 139 111 100 105Z"
           fill="url(#petals)"/>
 
-        <!-- Pétalos -->
         <path d="M100 91 C66 88 57 59 76 44 C91 32 108 47 100 64
           C117 42 143 51 143 69 C143 88 122 98 100 91Z"
           fill="#c66d82"/>
@@ -332,61 +385,87 @@
 
         <path d="M99 76 C88 63 99 54 108 59 C120 66 108 78 99 76Z"
           fill="#f0b2b8"/>
-
-        <!-- Detalles -->
-        <path d="M62 57 C53 77 69 95 87 98"
-          fill="none" stroke="#e5a0aa" stroke-width="1.5" opacity=".6"/>
-        <path d="M143 56 C157 78 139 96 123 100"
-          fill="none" stroke="#e5a0aa" stroke-width="1.5" opacity=".5"/>
       </svg>
 
-      <h1 class="title">
-        Si volviera a<br>
-        <span>encontrarte...</span>
+      <h1>
+        Donde florece<br>
+        <span>tu nombre...</span>
       </h1>
 
-      <p class="phrase">
-        No sé si existe el destino, pero si volver a coincidir contigo
-        dependiera de mí, encontraría mil maneras de llegar hasta ti.
-      </p>
+      <div class="divider">✧</div>
 
-      <div class="divider"></div>
+      <div class="poem">
+        <p>
+          Llegaste sin hacer ruido,<br>
+          como la lluvia al atardecer;<br>
+          y entre tantos caminos perdidos,<br>
+          tuve la dicha de <em>coincidir contigo</em>.
+        </p>
+
+        <p>
+          No prometo detener el tiempo,<br>
+          ni hacer que no exista el dolor;<br>
+          pero sí guardar cada momento<br>
+          como quien resguarda una flor.
+        </p>
+
+        <p>
+          Que si la vida nos presta caminos,<br>
+          si el cielo nos vuelve a sorprender,<br>
+          yo elegiría, entre tantos destinos,<br>
+          aquel que me permita volverte a ver.
+        </p>
+
+        <p class="final-line">
+          Porque hay encuentros que pasan,<br>
+          y otros que se quedan a florecer.
+        </p>
+      </div>
+
+      <div class="signature">Abraham Espinosa</div>
 
       <button class="reveal-button" onclick="openLetter()">
-        Hay algo que quiero decirte
+        Y todavía tengo algo que decirte
       </button>
 
-      <div class="signature">Con cariño, Abraham Espinosa</div>
     </section>
   </main>
 
-  <!-- Carta -->
   <section class="letter" id="letter">
     <div class="letter-card">
-      <h2>Amor...</h2>
+      <h2>Amor mío...</h2>
 
       <p>
-        Entre tantos caminos, personas y casualidades,
-        qué bonito ha sido coincidir contigo.
+        A veces pienso en lo curioso que es encontrarse
+        con alguien entre tantas personas que existen
+        en el mundo.
 
         <br><br>
 
-        Me gustan nuestros momentos, las conversaciones,
-        las pequeñas aventuras y hasta esos instantes
-        sencillos que, sin hacer ruido, terminan
-        convirtiéndose en recuerdos especiales.
+        Recuerdo aquella tarde, la lluvia, nuestras
+        primeras conversaciones y ese chocolate caliente.
+        Quizá para alguien más solo fue una tarde cualquiera,
+        pero para mí se convirtió en uno de esos recuerdos
+        que sonríen cada vez que vuelven a la memoria.
 
         <br><br>
 
-        No necesito que cada día sea extraordinario;
-        me basta con seguir descubriendo lo bonito
-        que es compartirlo contigo.
+        Me encanta seguir conociéndote, descubrir tus
+        pensamientos, compartir tus días y construir
+        contigo recuerdos que algún día podamos mirar
+        con la misma ternura.
+
+        <br><br>
+
+        No sé cuántas páginas nos queden por escribir,
+        pero qué bonito es saber que, por ahora,
+        compartimos la misma historia.
       </p>
 
-      <div class="sign">Abraham Espinosa</div>
+      <div class="sign">Con todo mi cariño,<br>Abraham Espinosa</div>
 
       <button class="close" onclick="closeLetter()">
-        Volver a mirar la rosa
+        Volver a la rosa
       </button>
     </div>
   </section>
@@ -396,7 +475,7 @@
 
     function openLetter() {
       letter.classList.add("show");
-      createPetals(24);
+      createPetals(30);
     }
 
     function closeLetter() {
@@ -424,17 +503,15 @@
           document.body.appendChild(petal);
 
           setTimeout(() => petal.remove(), 12000);
-        }, i * 130);
+        }, i * 120);
       }
     }
 
-    // Pétalos discretos al entrar
     window.addEventListener("load", () => {
       setTimeout(() => createPetals(12), 900);
     });
 
-    // Cerrar con Escape
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeLetter();
     });
   </script>
