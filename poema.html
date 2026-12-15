@@ -2,945 +2,441 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#4a182b">
-<title>Un jardín para Fany ❤️</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --wine: #5a2038;
-  --dark: #351321;
-  --rose: #b76e83;
-  --pink: #e8bdc8;
-  --cream: #fff8f2;
-  --ink: #452735;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-button {
-  font: inherit;
-}
-
-.screen {
-  min-height: 100vh;
-  padding: 90px 7%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* FONDO */
-
-#petals {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 10;
-}
-
-.petal {
-  position: absolute;
-  top: -30px;
-  color: #c77c91;
-  opacity: .5;
-  animation: fall linear forwards;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(110vh) rotate(500deg);
-    opacity: 0;
-  }
-}
-
-/* PORTADA */
-
-.intro {
-  background: linear-gradient(145deg, #3b1728, #622b42, #8c5367);
-  color: white;
-  overflow: hidden;
-}
-
-.intro h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(4rem, 10vw, 8rem);
-  line-height: .9;
-  font-weight: 500;
-  margin: 30px 0;
-}
-
-.intro h1 em {
-  color: #e8bdc8;
-}
-
-.eyebrow,
-.section-kicker {
-  letter-spacing: .22em;
-  font-size: .7rem;
-}
-
-.intro-copy {
-  line-height: 1.9;
-  color: #f0dfe1;
-  font-weight: 300;
-}
-
-.primary-btn {
-  margin-top: 30px;
-  padding: 16px 28px;
-  border: none;
-  border-radius: 50px;
-  background: #f7e6df;
-  color: var(--wine);
-  cursor: pointer;
-  transition: .3s;
-}
-
-.primary-btn:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px #0003;
-}
-
-.hero-flower {
-  position: absolute;
-  font-size: 15rem;
-  color: #d8a2b0;
-  opacity: .15;
-}
-
-.flower-left {
-  left: -30px;
-  bottom: 20px;
-}
-
-.flower-right {
-  right: -30px;
-  top: 20px;
-}
-
-/* TITULOS */
-
-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.8rem, 7vw, 5rem);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--wine);
-  margin: 10px 0 20px;
-}
-
-h2 em {
-  color: var(--rose);
-}
-
-.section-kicker {
-  color: var(--rose);
-  margin-bottom: 20px;
-}
-
-.section-lead {
-  color: #896b75;
-  line-height: 1.8;
-}
-
-/* CARTA */
-
-.letter-section {
-  background: linear-gradient(#fff9f4, #f9e9e7);
-}
-
-.envelope {
-  width: 280px;
-  height: 185px;
-  margin: 65px auto 20px;
-  position: relative;
-  cursor: pointer;
-  border: none;
-  background: #b96f83;
-  border-radius: 5px;
-  box-shadow: 0 15px 30px #68384a33;
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: #dca0ad;
-  clip-path: polygon(0 0, 100% 0, 50% 65%);
-  transition: transform .7s;
-  transform-origin: top;
-  z-index: 3;
-}
-
-.envelope::after {
-  content: "♡";
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: white;
-  font-size: 2rem;
-  z-index: 4;
-}
-
-.paper {
-  position: absolute;
-  background: #fffaf2;
-  color: #795064;
-  left: 15px;
-  right: 15px;
-  top: 10px;
-  height: 155px;
-  display: grid;
-  place-items: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  transition: transform .8s .3s;
-}
-
-.envelope.open::before {
-  transform: rotateX(180deg);
-  z-index: 0;
-}
-
-.envelope.open .paper {
-  transform: translateY(-115px);
-}
-
-.letter-content {
-  max-width: 680px;
-  text-align: left;
-  background: #fffdf9;
-  padding: 40px;
-  border: 1px solid #eedbd7;
-  box-shadow: 0 15px 40px #713e4c12;
-  margin-top: 50px;
-  line-height: 1.9;
-  animation: appear .8s;
-}
-
-.letter-content p {
-  color: #6e5960;
-}
-
-.letter-content .salute {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  color: var(--wine);
-}
-
-.signature {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.2rem;
-  font-style: italic;
-  color: var(--rose);
-}
-
-/* RECUERDOS */
-
-.memories-section {
-  background: #fffaf6;
-}
-
-.memory-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 1000px;
-  margin-top: 40px;
-}
-
-.memory-card {
-  background: white;
-  border: 1px solid #f0e2dd;
-  box-shadow: 0 10px 30px #6e3d4b0d;
-  transition: .3s;
-  text-align: left;
-}
-
-.memory-card:hover {
-  transform: translateY(-7px);
-}
-
-.memory-art {
-  height: 180px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  color: white;
-}
-
-.memory-art span {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 5rem;
-}
-
-.memory-art small {
-  letter-spacing: .2em;
-}
-
-.art-one {
-  background: linear-gradient(145deg, #87929a, #d3a9a1);
-}
-
-.art-two {
-  background: linear-gradient(145deg, #c46c4d, #e7b66d);
-}
-
-.art-three {
-  background: linear-gradient(145deg, #5c6c6b, #a5a99a);
-}
-
-.memory-copy {
-  padding: 20px;
-}
-
-.memory-copy h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  color: var(--wine);
-}
-
-.memory-copy p {
-  font-size: .85rem;
-  line-height: 1.7;
-  color: #896b75;
-}
-
-.memory-note {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  color: #795365;
-  max-width: 650px;
-  margin-top: 35px;
-}
-
-/* BOTONES DE NAVEGACIÓN */
-
-.text-btn {
-  background: none;
-  border: none;
-  border-bottom: 1px solid #d5a9b4;
-  color: var(--wine);
-  font-weight: 600;
-  cursor: pointer;
-  padding: 12px;
-  margin-top: 25px;
-}
-
-.text-btn:hover {
-  color: var(--rose);
-}
-
-/* JARDÍN */
-
-.flowers-section {
-  background: linear-gradient(#f9ece8, #fff9f4);
-}
-
-.garden {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 35px;
-  max-width: 750px;
-  margin: 50px auto 20px;
-}
-
-.garden-flower {
-  background: none;
-  border: none;
-  color: var(--rose);
-  font-size: 5rem;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: .3s;
-  animation: bloom 3s infinite ease-in-out;
-}
-
-.garden-flower:nth-child(even) {
-  color: #d18b83;
-}
-
-.garden-flower:hover {
-  transform: scale(1.2) rotate(10deg);
-}
-
-.garden-flower span {
-  font-family: 'DM Sans', sans-serif;
-  font-size: .75rem;
-  color: #85616c;
-}
-
-@keyframes bloom {
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.flower-message {
-  background: white;
-  border: 1px solid #e9cbd0;
-  padding: 20px;
-  max-width: 600px;
-  min-height: 65px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  color: #785365;
-}
-
-/* FINAL */
-
-.final-section {
-  background: radial-gradient(ellipse at center, #71364d, #4a1c31 65%, #351321);
-  color: white;
-}
-
-.final-section h2 {
-  color: #fff2ec;
-}
-
-.final-section h2 em {
-  color: #e8b8c3;
-}
-
-.final-ornament {
-  font-size: 4rem;
-  color: #d7a0ae;
-}
-
-.final-quote {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  max-width: 780px;
-  color: #f3d8dc;
-  line-height: 1.2;
-}
-
-.final-dedication {
-  line-height: 1.9;
-  color: #e4c7ce;
-}
-
-.final-heart {
-  font-size: 3rem;
-  color: #e6a9b8;
-  animation: heartbeat 1.8s infinite;
-}
-
-@keyframes heartbeat {
-  50% {
-    transform: scale(1.2);
-  }
-}
-
-.final-to {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  color: #e8cbd1;
-}
-
-.final-section .signature {
-  color: #e8b7c3;
-}
-
-.restart-btn {
-  margin-top: 35px;
-  border: 1px solid #c78b9c;
-  background: transparent;
-  color: white;
-  padding: 14px 22px;
-  border-radius: 30px;
-  cursor: pointer;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #351321;
-  color: #cbaab2;
-  font-size: .75rem;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 760px) {
-  .screen {
-    padding: 75px 6%;
-  }
-
-  .memory-grid {
-    grid-template-columns: 1fr;
-    max-width: 430px;
-  }
-
-  .memory-card {
-    display: grid;
-    grid-template-columns: 38% 1fr;
-  }
-
-  .memory-art {
-    height: 100%;
-    min-height: 170px;
-  }
-
-  .memory-copy {
-    padding: 12px;
-  }
-
-  .memory-copy h3 {
-    font-size: 1.3rem;
-  }
-
-  .memory-copy p {
-    font-size: .75rem;
-  }
-
-  .letter-content {
-    padding: 25px;
-    font-size: .9rem;
-  }
-
-  .garden {
-    gap: 15px;
-  }
-
-  .garden-flower {
-    font-size: 3.7rem;
-    width: 27%;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Si volviera a encontrarte</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --wine: #681e32;
+      --rose: #bd6576;
+      --gold: #d8b77c;
+      --cream: #f5e9df;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 45%, #421a2b 0%, #210e19 48%, #100911 100%);
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient::before,
+    .ambient::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .15;
+    }
+
+    .ambient::before {
+      background: #a13d58;
+      top: -180px;
+      left: -130px;
+    }
+
+    .ambient::after {
+      background: #a77a45;
+      bottom: -220px;
+      right: -100px;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+      animation: appear 1.5s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      font-size: 10px;
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+
+    .rose {
+      width: 190px;
+      height: 230px;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 10px 30px rgba(189, 101, 118, .18));
+      animation: bloom 2.5s ease both;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 7vw, 60px);
+      line-height: 1.05;
+      font-weight: 400;
+      margin: 8px 0 20px;
+    }
+
+    .title span {
+      color: #d58b9a;
+      font-style: italic;
+    }
+
+    .phrase {
+      max-width: 480px;
+      margin: 0 auto;
+      color: #d9c5c7;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 3.8vw, 25px);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 55px;
+      height: 1px;
+      background: var(--gold);
+      margin: 30px auto;
+      opacity: .7;
+    }
+
+    .reveal-button {
+      border: 1px solid rgba(216, 183, 124, .65);
+      background: transparent;
+      color: var(--cream);
+      padding: 14px 27px;
+      border-radius: 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .4s ease;
+    }
+
+    .reveal-button:hover {
+      background: var(--gold);
+      color: #25111a;
+      box-shadow: 0 0 30px rgba(216, 183, 124, .2);
+      transform: translateY(-3px);
+    }
+
+    .signature {
+      color: #a88c91;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-style: italic;
+      margin-top: 42px;
+    }
+
+    /* Mensaje */
+
+    .letter {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(13, 6, 12, .94);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    .letter.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-card {
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      padding: 42px 30px;
+      border: 1px solid rgba(216, 183, 124, .25);
+      background: linear-gradient(145deg, rgba(91, 32, 52, .35), rgba(28, 12, 22, .7));
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .25);
+      transform: translateY(20px);
+      transition: transform .8s ease;
+    }
+
+    .letter.show .letter-card {
+      transform: translateY(0);
+    }
+
+    .letter h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 37px;
+      font-weight: 400;
+      color: #e1b1b8;
+      margin-bottom: 25px;
+    }
+
+    .letter p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.65;
+      color: #eadcda;
+    }
+
+    .letter .sign {
+      margin-top: 30px;
+      color: var(--gold);
+      font-style: italic;
+      font-size: 24px;
+    }
+
+    .close {
+      margin-top: 30px;
+      background: none;
+      border: none;
+      color: #b99ca1;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .close:hover {
+      color: white;
+    }
+
+    /* Pétalos */
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      width: 10px;
+      height: 15px;
+      border-radius: 80% 10% 80% 10%;
+      background: linear-gradient(135deg, #d58b9a, #762b42);
+      opacity: .65;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bloom {
+      from { opacity: 0; transform: scale(.65); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      .rose {
+        width: 155px;
+        height: 195px;
+      }
+
+      .letter-card {
+        padding: 35px 22px;
+      }
+
+      .letter p {
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
-<div id="petals"></div>
-
-<!-- PORTADA -->
-
-<section class="screen intro" id="inicio">
-
-  <div class="hero-flower flower-left">✿</div>
-  <div class="hero-flower flower-right">❀</div>
-
-  <p class="eyebrow">✿ HECHO CON MUCHO AMOR ✿</p>
-
-  <h1>
-    Para ti,<br>
-    <em>mi hermosa Fany.</em>
-  </h1>
-
-  <p class="intro-copy">
-    Hay regalos que se envuelven con papel.<br>
-    Este lo preparé con recuerdos, palabras<br>
-    y un pedacito de mí.
-  </p>
-
-  <button class="primary-btn" id="openGift">
-    Descubrir tu regalo ✧
-  </button>
-
-  <p class="hint">Un pequeño jardín espera por ti ♡</p>
-
-</section>
-
-<!-- CARTA -->
-
-<section class="screen letter-section hidden" id="carta">
-
-  <p class="section-kicker">01 · UNA CARTA PARA TI</p>
-
-  <h2>Unas palabras<br><em>que nacen de mí.</em></h2>
-
-  <button class="envelope" id="envelope">
-    <span class="paper">
-      Con cariño,<br>para alguien extraordinaria.
-    </span>
-  </button>
-
-  <p id="instruction">Toca el sobre para abrirlo ♡</p>
-
-  <article class="letter-content hidden" id="letterContent">
-
-    <p class="salute">Amor mío:</p>
-
-    <p>
-      No sé si exista una forma perfecta de explicar lo bonito
-      que es coincidir contigo. Lo que sí sé es que, desde que
-      llegaste a mi vida, hay momentos sencillos que se han
-      vuelto extraordinarios: una conversación, una salida,
-      una mirada, una risa que quisiera guardar para siempre.
-    </p>
-
-    <p>
-      Me encanta descubrirte poco a poco, conocer tus historias,
-      escuchar lo que piensas y encontrar nuevas razones para
-      admirarte. No quiero quererte solamente en los días
-      especiales; también quiero estar en los días comunes,
-      en los cansados, en los inesperados y en todos esos
-      pequeños instantes que terminan formando una vida.
-    </p>
-
-    <p>
-      No tienes que ser distinta ni hacer nada extraordinario
-      para merecer todo este cariño. Me gustas tú, con tu manera
-      de ser, con tus silencios, tus ocurrencias y esa forma tan
-      tuya de hacer que mi mundo se sienta más bonito.
-    </p>
-
-    <p>
-      Gracias por dejarme compartir este camino contigo.
-      Ojalá la vida nos regale muchísimos capítulos más,
-      y que nunca nos falten motivos para elegirnos,
-      cuidarnos y seguir floreciendo juntos.
-    </p>
-
-    <p>Con todo mi cariño,</p>
-
-    <p class="signature">Abraham Espinosa</p>
-
-    <button class="text-btn next-btn" data-next="recuerdos">
-      Seguir descubriendo →
-    </button>
-
-  </article>
-
-</section>
-
-<!-- RECUERDOS -->
-
-<section class="screen memories-section hidden" id="recuerdos">
-
-  <p class="section-kicker">02 · NUESTROS RECUERDOS</p>
-
-  <h2>Pequeños instantes,<br><em>grandes tesoros.</em></h2>
-
-  <p class="section-lead">
-    Hay días que terminan, pero se quedan viviendo en nosotros.
-  </p>
-
-  <div class="memory-grid">
-
-    <article class="memory-card">
-      <div class="memory-art art-one">
-        <span>☂</span>
-        <small>18 · JULIO</small>
-      </div>
-      <div class="memory-copy">
-        <h3>Donde comenzó algo bonito</h3>
-        <p>
-          Nuestra primera cita, la caminata, el chocolate caliente
-          y aquel momento en que el mundo pareció ir un poquito
-          más despacio.
-        </p>
-      </div>
-    </article>
-
-    <article class="memory-card">
-      <div class="memory-art art-two">
-        <span>✿</span>
-        <small>18 · OCTUBRE</small>
-      </div>
-      <div class="memory-copy">
-        <h3>Un día entre colores</h3>
-        <p>
-          Atlixco, las catrinas y el cempasúchil.
-          Un recuerdo lleno de color que guardo con muchísimo cariño.
-        </p>
-      </div>
-    </article>
-
-    <article class="memory-card">
-      <div class="memory-art art-three">
-        <span>⌁</span>
-        <small>28 · NOVIEMBRE</small>
-      </div>
-      <div class="memory-copy">
-        <h3>Un capítulo en Zacatlán</h3>
-        <p>
-          Un lugar más que ahora tiene un significado especial
-          porque lo conocí de tu mano.
-        </p>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="memory-note">
-    Y lo más bonito es que todavía nos quedan tantos lugares,
-    historias y fechas por llenar. ♡
-  </p>
-
-  <button class="text-btn next-btn" data-next="flores">
-    Hay algo más para ti →
-  </button>
-
-</section>
-
-<!-- FLORES -->
-
-<section class="screen flowers-section hidden" id="flores">
-
-  <p class="section-kicker">03 · UN JARDÍN PARA TI</p>
-
-  <h2>Si pudiera regalarte<br><em>algo que nunca se marchite…</em></h2>
-
-  <p class="section-lead">
-    Sería un jardín con todas las cosas que admiro de ti.
-  </p>
-
-  <div class="garden">
-
-    <button class="garden-flower"
-      data-message="Admiro tu manera de ser, incluso esas partes de ti que quizá no siempre alcanzas a ver.">
-      ✿ <span>Tu esencia</span>
-    </button>
-
-    <button class="garden-flower"
-      data-message="Tu compañía convierte un momento sencillo en uno que quiero recordar.">
-      ❀ <span>Tu compañía</span>
-    </button>
-
-    <button class="garden-flower"
-      data-message="Me encanta seguir descubriendo tus ideas, tus gustos y todo lo que te hace ser tú.">
-      ✿ <span>Tu mundo</span>
-    </button>
-
-    <button class="garden-flower"
-      data-message="Tu sonrisa tiene esa forma tan especial de quedarse conmigo aun cuando ya no estamos juntos.">
-      ❁ <span>Tu sonrisa</span>
-    </button>
-
-    <button class="garden-flower"
-      data-message="Me ilusiona construir contigo, con paciencia, respeto, ternura y muchas ganas.">
-      ✿ <span>Nuestro camino</span>
-    </button>
-
-  </div>
-
-  <div class="flower-message" id="flowerMessage">
-    Elige una flor y descubre lo que guarda para ti. ♡
-  </div>
-
-  <button class="text-btn next-btn" data-next="final">
-    Una última cosita →
-  </button>
-
-</section>
-
-<!-- FINAL -->
-
-<section class="screen final-section hidden" id="final">
-
-  <div class="final-ornament">❀</div>
-
-  <p class="section-kicker">04 · Y PARA TERMINAR…</p>
-
-  <h2>
-    No sé cuántas primaveras<br>
-    nos esperan, <em>pero…</em>
-  </h2>
-
-  <p class="final-quote">
-    quiero seguir encontrando flores en los días contigo,
-    incluso cuando afuera sea invierno.
-  </p>
-
-  <p class="final-dedication">
-    Porque no se trata de que todo sea perfecto,<br>
-    sino de que lo bonito también podamos construirlo juntos.
-  </p>
-
-  <div class="final-heart">♡</div>
-
-  <p class="final-to">
-    Para mi reina hermosa, mi amor y mi lugar favorito.
-  </p>
-
-  <p class="signature">Abraham Espinosa</p>
-
-  <button class="restart-btn" id="restart">
-    Volver a recorrer nuestro jardín ↗
-  </button>
-
-</section>
-
-<footer>
-  Hecho especialmente para Fany ♡
-</footer>
-
-<script>
-
-/* CAMBIO DE SECCIONES */
-
-const screens = document.querySelectorAll('.screen');
-
-function showScreen(id) {
-  screens.forEach(screen => screen.classList.add('hidden'));
-
-  const target = document.getElementById(id);
-  target.classList.remove('hidden');
-
-  window.scrollTo({
-    top: target.offsetTop,
-    behavior: 'smooth'
-  });
-}
-
-/* ABRIR REGALO */
-
-document.getElementById('openGift').addEventListener('click', () => {
-  showScreen('carta');
-});
-
-/* ABRIR CARTA */
-
-const envelope = document.getElementById('envelope');
-
-envelope.addEventListener('click', () => {
-
-  if (envelope.classList.contains('open')) return;
-
-  envelope.classList.add('open');
-
-  document.getElementById('instruction').textContent =
-    'Una carta escrita especialmente para ti…';
-
-  setTimeout(() => {
-
-    document.getElementById('letterContent')
-      .classList.remove('hidden');
-
-    document.getElementById('letterContent')
-      .scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  }, 1000);
-
-});
-
-/* NAVEGACIÓN */
-
-document.querySelectorAll('.next-btn').forEach(button => {
-
-  button.addEventListener('click', () => {
-    showScreen(button.dataset.next);
-  });
-
-});
-
-/* FLORES INTERACTIVAS */
-
-document.querySelectorAll('.garden-flower').forEach(flower => {
-
-  flower.addEventListener('click', () => {
-
-    document.getElementById('flowerMessage').textContent =
-      flower.dataset.message;
-
-  });
-
-});
-
-/* REINICIAR EXPERIENCIA */
-
-document.getElementById('restart').addEventListener('click', () => {
-
-  envelope.classList.remove('open');
-
-  document.getElementById('letterContent')
-    .classList.add('hidden');
-
-  document.getElementById('instruction').textContent =
-    'Toca el sobre para abrirlo ♡';
-
-  document.getElementById('flowerMessage').textContent =
-    'Elige una flor y descubre lo que guarda para ti. ♡';
-
-  showScreen('inicio');
-
-});
-
-/* PÉTALOS ANIMADOS */
-
-function createPetal() {
-
-  const petal = document.createElement('span');
-
-  petal.className = 'petal';
-  petal.textContent = Math.random() > .5 ? '✿' : '·';
-
-  petal.style.left = Math.random() * 100 + 'vw';
-  petal.style.fontSize = (10 + Math.random() * 15) + 'px';
-  petal.style.animationDuration = (9 + Math.random() * 10) + 's';
-
-  document.getElementById('petals').appendChild(petal);
-
-  setTimeout(() => petal.remove(), 20000);
-
-}
-
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  setInterval(createPetal, 650);
-
-  for (let i = 0; i < 12; i++) {
-    setTimeout(createPetal, i * 180);
-  }
-}
-
-</script>
-
+  <div class="ambient"></div>
+
+  <main class="container">
+    <section class="content">
+
+      <div class="eyebrow">Para alguien extraordinaria</div>
+
+      <!-- Rosa ilustrada -->
+      <svg class="rose" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="petals" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e9a0aa"/>
+            <stop offset="55%" stop-color="#ad4e68"/>
+            <stop offset="100%" stop-color="#65233c"/>
+          </linearGradient>
+          <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8b9a6b"/>
+            <stop offset="100%" stop-color="#435b43"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tallo -->
+        <path d="M100 103 C102 145 96 180 103 222"
+          fill="none" stroke="url(#stem)" stroke-width="4"
+          stroke-linecap="round"/>
+
+        <!-- Hojas -->
+        <path d="M99 166 C66 139 42 155 78 177 C88 180 95 174 99 166Z"
+          fill="#627b59"/>
+        <path d="M100 188 C125 159 151 169 117 194 C108 198 103 194 100 188Z"
+          fill="#526e4e"/>
+
+        <!-- Rosa exterior -->
+        <path d="M100 105 C45 110 30 64 59 38 C76 22 93 35 100 45
+          C112 22 148 25 157 53 C174 86 139 111 100 105Z"
+          fill="url(#petals)"/>
+
+        <!-- Pétalos -->
+        <path d="M100 91 C66 88 57 59 76 44 C91 32 108 47 100 64
+          C117 42 143 51 143 69 C143 88 122 98 100 91Z"
+          fill="#c66d82"/>
+
+        <path d="M100 83 C80 75 82 52 98 48 C116 44 128 62 115 76
+          C131 67 140 81 127 92 C117 101 105 94 100 83Z"
+          fill="#e39aa6"/>
+
+        <path d="M99 76 C88 63 99 54 108 59 C120 66 108 78 99 76Z"
+          fill="#f0b2b8"/>
+
+        <!-- Detalles -->
+        <path d="M62 57 C53 77 69 95 87 98"
+          fill="none" stroke="#e5a0aa" stroke-width="1.5" opacity=".6"/>
+        <path d="M143 56 C157 78 139 96 123 100"
+          fill="none" stroke="#e5a0aa" stroke-width="1.5" opacity=".5"/>
+      </svg>
+
+      <h1 class="title">
+        Si volviera a<br>
+        <span>encontrarte...</span>
+      </h1>
+
+      <p class="phrase">
+        No sé si existe el destino, pero si volver a coincidir contigo
+        dependiera de mí, encontraría mil maneras de llegar hasta ti.
+      </p>
+
+      <div class="divider"></div>
+
+      <button class="reveal-button" onclick="openLetter()">
+        Hay algo que quiero decirte
+      </button>
+
+      <div class="signature">Con cariño, Abraham Espinosa</div>
+    </section>
+  </main>
+
+  <!-- Carta -->
+  <section class="letter" id="letter">
+    <div class="letter-card">
+      <h2>Amor...</h2>
+
+      <p>
+        Entre tantos caminos, personas y casualidades,
+        qué bonito ha sido coincidir contigo.
+
+        <br><br>
+
+        Me gustan nuestros momentos, las conversaciones,
+        las pequeñas aventuras y hasta esos instantes
+        sencillos que, sin hacer ruido, terminan
+        convirtiéndose en recuerdos especiales.
+
+        <br><br>
+
+        No necesito que cada día sea extraordinario;
+        me basta con seguir descubriendo lo bonito
+        que es compartirlo contigo.
+      </p>
+
+      <div class="sign">Abraham Espinosa</div>
+
+      <button class="close" onclick="closeLetter()">
+        Volver a mirar la rosa
+      </button>
+    </div>
+  </section>
+
+  <script>
+    const letter = document.getElementById("letter");
+
+    function openLetter() {
+      letter.classList.add("show");
+      createPetals(24);
+    }
+
+    function closeLetter() {
+      letter.classList.remove("show");
+    }
+
+    function createPetals(amount) {
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          const petal = document.createElement("div");
+          petal.className = "petal";
+
+          petal.style.left = Math.random() * 100 + "vw";
+          petal.style.setProperty(
+            "--drift",
+            (Math.random() * 180 - 90) + "px"
+          );
+
+          petal.style.animationDuration =
+            (5 + Math.random() * 6) + "s";
+
+          petal.style.width = (7 + Math.random() * 8) + "px";
+          petal.style.height = (10 + Math.random() * 10) + "px";
+
+          document.body.appendChild(petal);
+
+          setTimeout(() => petal.remove(), 12000);
+        }, i * 130);
+      }
+    }
+
+    // Pétalos discretos al entrar
+    window.addEventListener("load", () => {
+      setTimeout(() => createPetals(12), 900);
+    });
+
+    // Cerrar con Escape
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLetter();
+    });
+  </script>
 </body>
 </html>
