@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#180c15">
-  <title>Donde florece tu nombre</title>
+  <title>Si volviera a encontrarte ❤️</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,13 +25,17 @@
       --cream: #f6e9e3;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       min-height: 100vh;
       overflow-x: hidden;
       color: var(--cream);
       font-family: 'Montserrat', sans-serif;
       background:
-        radial-gradient(ellipse at 50% 40%, #492033 0%, #26111f 48%, #100912 100%);
+        radial-gradient(ellipse at 50% 35%, #492033 0%, #26111f 48%, #100912 100%);
     }
 
     .ambient {
@@ -80,7 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 55px 22px;
+      padding: 65px 22px;
       position: relative;
       z-index: 2;
     }
@@ -137,7 +141,7 @@
       align-items: center;
       justify-content: center;
       gap: 12px;
-      margin: 28px auto;
+      margin: 30px auto;
       color: var(--gold);
       font-size: 13px;
     }
@@ -150,45 +154,56 @@
       background: rgba(217, 189, 139, .55);
     }
 
+    .poem-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(29px, 5vw, 37px);
+      color: #e5b1bc;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
     .poem {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       padding: 0 12px;
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(20px, 4vw, 25px);
-      line-height: 1.55;
+      line-height: 1.6;
       color: #f1dedc;
     }
 
     .poem p {
-      margin-bottom: 17px;
+      margin-bottom: 25px;
     }
 
     .poem em {
-      color: #dfa0ad;
+      color: #e2a0af;
       font-style: italic;
     }
 
     .poem .final-line {
       color: var(--gold);
       font-style: italic;
-      margin-top: 22px;
+      font-size: clamp(23px, 4.5vw, 29px);
+      margin-top: 34px;
+      margin-bottom: 15px;
     }
 
     .signature {
       color: #d7aab2;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 23px;
+      font-size: 25px;
       font-style: italic;
       margin-top: 25px;
     }
 
     .reveal-button {
-      margin-top: 32px;
+      margin-top: 35px;
       border: 1px solid rgba(217, 189, 139, .65);
       background: transparent;
       color: var(--cream);
-      padding: 14px 27px;
+      padding: 15px 29px;
       border-radius: 30px;
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
@@ -205,7 +220,7 @@
       box-shadow: 0 0 30px rgba(216, 183, 124, .2);
     }
 
-    /* Carta final */
+    /* Carta */
 
     .letter {
       position: fixed;
@@ -248,7 +263,7 @@
     .letter h2 {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 400;
-      font-size: 40px;
+      font-size: 42px;
       color: #e1a7b2;
       margin-bottom: 22px;
     }
@@ -285,7 +300,7 @@
       color: white;
     }
 
-    /* Pétalos flotando */
+    /* Pétalos */
 
     .petal {
       position: fixed;
@@ -326,6 +341,10 @@
       .letter-card {
         padding: 35px 22px;
       }
+
+      .poem {
+        font-size: 21px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -338,17 +357,20 @@
 </head>
 
 <body>
+
   <div class="ambient">
     <div class="glow one"></div>
     <div class="glow two"></div>
   </div>
+
   <div class="stars"></div>
 
   <main class="container">
     <section class="content">
 
-      <div class="eyebrow">Un pequeño poema para ti</div>
+      <div class="eyebrow">Para la mujer que elegiría mil veces</div>
 
+      <!-- Rosa ilustrada -->
       <svg class="rose" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="petals" x1="0" y1="0" x2="1" y2="1">
@@ -368,6 +390,7 @@
 
         <path d="M99 166 C66 139 42 155 78 177 C88 180 95 174 99 166Z"
           fill="#627b59"/>
+
         <path d="M100 188 C125 159 151 169 117 194 C108 198 103 194 100 188Z"
           fill="#526e4e"/>
 
@@ -388,39 +411,60 @@
       </svg>
 
       <h1>
-        Donde florece<br>
-        <span>tu nombre...</span>
+        Si volviera a<br>
+        <span>encontrarte...</span>
       </h1>
 
       <div class="divider">✧</div>
 
+      <h2 class="poem-title">Si el universo me concediera elegir</h2>
+
+      <!-- Poema -->
       <div class="poem">
+
         <p>
-          Llegaste sin hacer ruido,<br>
-          como la lluvia al atardecer;<br>
-          y entre tantos caminos perdidos,<br>
-          tuve la dicha de <em>coincidir contigo</em>.
+          Si el universo me concediera elegir<br>
+          mil vidas, mil destinos y mil primaveras,<br>
+          en cada una volvería a coincidir<br>
+          contigo, aunque el mundo entero se opusiera.
         </p>
 
         <p>
-          No prometo detener el tiempo,<br>
-          ni hacer que no exista el dolor;<br>
-          pero sí guardar cada momento<br>
-          como quien resguarda una flor.
+          Te buscaría en la luz de cada mañana,<br>
+          en el suspiro del viento al atardecer,<br>
+          en cada estrella que la noche engalana,<br>
+          porque hasta el cielo me hablaría de tu ser.
         </p>
 
         <p>
-          Que si la vida nos presta caminos,<br>
-          si el cielo nos vuelve a sorprender,<br>
-          yo elegiría, entre tantos destinos,<br>
-          aquel que me permita volverte a ver.
+          Quisiera ser la calma de tus días,<br>
+          el abrazo al que regreses al cansarte,<br>
+          la sonrisa que ilumine tus alegrías<br>
+          y ese amor que nunca deje de admirarte.
+        </p>
+
+        <p>
+          No necesito un cielo sin tormentas,<br>
+          ni un mundo donde no exista el dolor;<br>
+          si tu mano acompaña mis sendas,<br>
+          hasta los días grises tendrán color.
+        </p>
+
+        <p>
+          Y si algún día el tiempo nos pregunta<br>
+          qué fue aquello que nos hizo coincidir,<br>
+          diré que fue la suerte más profunda:<br>
+          <em>encontrarte y volver a elegirte al vivir.</em>
         </p>
 
         <p class="final-line">
-          Porque hay encuentros que pasan,<br>
-          y otros que se quedan a florecer.
+          Porque si volviera a nacer mil veces,<br>
+          mil veces, amor, volvería a encontrarte.
         </p>
+
       </div>
+
+      <div class="divider">✧</div>
 
       <div class="signature">Abraham Espinosa</div>
 
@@ -431,8 +475,10 @@
     </section>
   </main>
 
+  <!-- Mensaje personal -->
   <section class="letter" id="letter">
     <div class="letter-card">
+
       <h2>Amor mío...</h2>
 
       <p>
@@ -460,13 +506,23 @@
         No sé cuántas páginas nos queden por escribir,
         pero qué bonito es saber que, por ahora,
         compartimos la misma historia.
+
+        <br><br>
+
+        Y si algo deseo es que la vida nos regale
+        muchas más páginas, muchos más lugares
+        y muchas más razones para sonreír juntos.
       </p>
 
-      <div class="sign">Con todo mi cariño,<br>Abraham Espinosa</div>
+      <div class="sign">
+        Con todo mi cariño,<br>
+        Abraham Espinosa
+      </div>
 
       <button class="close" onclick="closeLetter()">
         Volver a la rosa
       </button>
+
     </div>
   </section>
 
@@ -489,6 +545,7 @@
           petal.className = "petal";
 
           petal.style.left = Math.random() * 100 + "vw";
+
           petal.style.setProperty(
             "--drift",
             (Math.random() * 180 - 90) + "px"
@@ -515,5 +572,6 @@
       if (event.key === "Escape") closeLetter();
     });
   </script>
+
 </body>
 </html>
